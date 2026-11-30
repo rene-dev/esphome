@@ -17,30 +17,30 @@ void Pipsolar::bms_update(float f) {
     ESP_LOGD(TAG, "BMS Sensor missing");
     return;
   }
-  if (isnan(this->bms_volt_->raw_state) || isnan(this->bms_soc_->raw_state) ||
-      isnan(this->bms_chargevoltage_->raw_state) || isnan(this->bms_chargelimit_->raw_state) ||
-      isnan(this->bms_stopdischarge_->raw_state) || isnan(this->bms_stopcharge_->raw_state) ||
-      isnan(this->bms_dischargelimit_->raw_state)) {
-    ESP_LOGD(TAG, "BMS Sensor NaN %f %f %f %f %f %f %f", this->bms_volt_->raw_state, this->bms_soc_->raw_state,
-             this->bms_chargevoltage_->raw_state, this->bms_chargelimit_->raw_state,
-             this->bms_stopdischarge_->raw_state, this->bms_stopcharge_->raw_state,
-             this->bms_dischargelimit_->raw_state);
+  if (isnan(this->bms_volt_->get_raw_state()) || isnan(this->bms_soc_->get_raw_state()) ||
+      isnan(this->bms_chargevoltage_->get_raw_state()) || isnan(this->bms_chargelimit_->get_raw_state()) ||
+      isnan(this->bms_stopdischarge_->get_raw_state()) || isnan(this->bms_stopcharge_->get_raw_state()) ||
+      isnan(this->bms_dischargelimit_->get_raw_state())) {
+    ESP_LOGD(TAG, "BMS Sensor NaN %f %f %f %f %f %f %f", this->bms_volt_->get_raw_state(), this->bms_soc_->get_raw_state(),
+             this->bms_chargevoltage_->get_raw_state(), this->bms_chargelimit_->get_raw_state(),
+             this->bms_stopdischarge_->get_raw_state(), this->bms_stopcharge_->get_raw_state(),
+             this->bms_dischargelimit_->get_raw_state());
     return;
   }
 
-  int volt = this->bms_volt_->raw_state * 10;
-  int soc = this->bms_soc_->raw_state;
+  int volt = this->bms_volt_->get_raw_state() * 10;
+  int soc = this->bms_soc_->get_raw_state();
   int cd = 0;   // charge/discharge
   int cur = 0;  // current
   int warning = 0;
   int fc = 0;  // force charge
-  int volt_cv = this->bms_chargevoltage_->raw_state * 10;
+  int volt_cv = this->bms_chargevoltage_->get_raw_state() * 10;
   int volt_float = 525;
-  int cur_max_ch = this->bms_chargelimit_->raw_state * 10;
-  int stopdis = this->bms_stopdischarge_->raw_state;
-  int stopch = this->bms_stopcharge_->raw_state;
+  int cur_max_ch = this->bms_chargelimit_->get_raw_state() * 10;
+  int stopdis = this->bms_stopdischarge_->get_raw_state();
+  int stopch = this->bms_stopcharge_->get_raw_state();
   int volt_cutoff = 450;
-  int cur_max_dis = this->bms_dischargelimit_->raw_state * 10;
+  int cur_max_dis = this->bms_dischargelimit_->get_raw_state() * 10;
 
   char bms_msg[127];
   snprintf(bms_msg, sizeof(bms_msg), "^D054BMS%04i,%03i,%01i,%04i,%01i,%01i,%04i,%04i,%04i,%01i,%01i,%04i,%04i", volt,
